@@ -21,9 +21,9 @@ from telegram.ext import (
 )
 
 # ================== CONFIGURATION ==================
-BOT_TOKEN = os.getenv("BOT_TOKEN", "9151982199:AAEQZADTDe3lfjfe7PD298InDDO8utI4wRM")
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 CURRENCY = "Rs."
-DB_NAME = "expense_tracker.db"
+DB_NAME = os.getenv("DB_NAME", "/data/expense_tracker.db")
 # ===================================================
 
 logging.basicConfig(
@@ -803,9 +803,9 @@ async def delete_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 # ================== MAIN ==================
 
 def main():
-    if BOT_TOKEN == "YOUR_TELEGRAM_BOT_TOKEN_HERE":
-        print("ERROR: Please paste your BotFather token in BOT_TOKEN first!")
-        return
+    if not BOT_TOKEN:
+        raise RuntimeError("BOT_TOKEN environment variable is required.")
+    os.makedirs(os.path.dirname(DB_NAME) or ".", exist_ok=True)
 
     init_db()
     app = ApplicationBuilder().token(BOT_TOKEN).build()
