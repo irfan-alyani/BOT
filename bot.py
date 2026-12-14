@@ -21,7 +21,7 @@ from telegram.ext import (
 )
 
 # ================== CONFIGURATION ==================
-BOT_TOKEN = os.getenv("BOT_TOKEN")
+BOT_TOKEN = os.getenv("9151982199:AAEQZADTDe3lfjfe7PD298InDDO8utI4wRM")
 CURRENCY = "Rs."
 DB_NAME = os.getenv("DB_NAME", "/data/expense_tracker.db")
 # ===================================================
